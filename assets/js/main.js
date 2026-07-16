@@ -35,19 +35,23 @@ document.addEventListener('DOMContentLoaded', function () {
     resetTimer();
   }
 
-  // Reveal-on-scroll
+  // Reveal-on-scroll. Elements are fully visible by default (see CSS) — only
+  // opt into the hidden "pending" state right before we start observing them,
+  // so a slow/blocked/broken script can never leave content invisible.
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
+          entry.target.classList.remove('reveal-pending');
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function (el) { observer.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(function (el) {
+      el.classList.add('reveal-pending');
+      observer.observe(el);
+    });
   }
 });

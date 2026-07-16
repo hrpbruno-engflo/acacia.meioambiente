@@ -82,6 +82,7 @@ h5 {
   text-transform: uppercase;
   font-weight: 700;
   margin-bottom: 0.35em;
+  scroll-margin-top: 90px;
 }
 
 p { margin: 0 0 1em; }
@@ -116,7 +117,11 @@ figure img { border-radius: var(--radius); box-shadow: var(--shadow); }
 .btn.btn-amber:hover { background: #d4922f; }
 
 /* Reveal-on-scroll */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+/* Visible by default: JS opts elements into the hidden "pending" state only
+   right before it starts observing them, so content never depends on JS to
+   be seen (no-JS / slow script / blocked script = always fully visible). */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.reveal-pending { opacity: 0; transform: translateY(24px); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Header */
@@ -297,44 +302,41 @@ figure img { border-radius: var(--radius); box-shadow: var(--shadow); }
 .card h3 { font-size: 1.15rem; margin-top: 0; }
 .card p:last-child { margin-bottom: 0; }
 
-/* Inline WP mini-cards (portfolio/blog teasers embedded in page content) */
-.content-page article {
+/* Icon pillar cards (services overview on the home page) */
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin: 36px 0; }
+.pillar-card {
   display: block;
   background: var(--sand-2);
   border-radius: var(--radius);
-  overflow: hidden;
+  padding: 30px 26px;
   box-shadow: var(--shadow);
-  margin-bottom: 22px;
-  padding-bottom: 18px;
+  color: var(--ink);
+  text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.content-page article:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.content-page article > a:first-child { display: block; }
-.content-page article img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0; box-shadow: none; margin: 0; }
-.content-page article header { padding: 16px 20px 0; }
-.content-page article header h4 { margin: 0; font-size: 1.02rem; color: var(--green-900); }
-.content-page article > p { padding: 0 20px; margin: 8px 0; font-size: 0.92rem; color: var(--muted); }
-.content-page article > a:not(:first-child) { display: inline-block; margin: 0 20px; font-weight: 700; font-size: 0.85rem; color: var(--green-600); }
-.content-page article time { display: block; padding: 8px 20px 0; font-size: 0.78rem; color: var(--muted); }
+.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); color: var(--ink); }
+.pillar-card:hover h3 { color: var(--green-600); }
+.pillar-card > p { color: var(--muted); }
+.pillar-card .pillar-num { font-size: 0.8rem; font-weight: 800; color: var(--green-500); letter-spacing: 0.1em; }
+.pillar-card h3 { margin: 6px 0 10px; font-size: 1.15rem; transition: color 0.15s ease; }
+.pillar-card ul { margin: 0; padding-left: 1.1em; font-size: 0.9rem; color: var(--muted); }
+.pillar-card li { margin-bottom: 0.3em; }
 
-/* Simple responsive grid for consecutive inline WP article cards */
-.content-page h2 + p + article,
-.content-page article + article {
-  display: inline-block;
-  vertical-align: top;
-  width: calc(33.333% - 15px);
-  margin-right: 22px;
+/* Map/coverage banner */
+.coverage-banner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: linear-gradient(135deg, var(--green-900), var(--green-700));
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 40px;
+  margin: 44px 0;
+  flex-wrap: wrap;
 }
-.content-page article:nth-of-type(3n) { margin-right: 0; }
-@media (max-width: 900px) {
-  .content-page article,
-  .content-page h2 + p + article,
-  .content-page article + article {
-    width: 100%;
-    margin-right: 0;
-    display: block;
-  }
-}
+.coverage-banner .text { flex: 1; min-width: 260px; }
+.coverage-banner h2 { color: var(--white); margin-top: 0; }
+.coverage-banner p { color: rgba(255,255,255,0.85); margin-bottom: 0; }
 
 /* Testimonials */
 .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 36px; }
